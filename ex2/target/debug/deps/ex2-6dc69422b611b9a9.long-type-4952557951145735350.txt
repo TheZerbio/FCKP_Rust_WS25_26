@@ -1,0 +1,1 @@
+Group<'_, &&str, std::array::IntoIter<(&str, {integer}), 5>, {closure@src\main.rs:69:19: 69:26}>

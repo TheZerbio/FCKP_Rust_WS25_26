@@ -1,0 +1,1 @@
+_: Sum<(&&str, Group<'_, &&str, std::slice::Iter<'_, (&str, i32)>, {closure@src\main.rs:69:19: 69:26}>)>

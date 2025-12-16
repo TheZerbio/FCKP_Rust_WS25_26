@@ -1,0 +1,1 @@
+_: Sum<(&&str, Group<'_, &&str, std::array::IntoIter<(&str, i32), 5>, {closure@src\main.rs:69:19: 69:26}>)>

@@ -1,0 +1,1 @@
+C:\Users\Admin\GitHub\FCKP_Rust_WS25_26\ex4\target\debug\ex4.exe: C:\Users\Admin\GitHub\FCKP_Rust_WS25_26\ex4\src\main.rs C:\Users\Admin\GitHub\FCKP_Rust_WS25_26\ex4\src\task1.rs C:\Users\Admin\GitHub\FCKP_Rust_WS25_26\ex4\src\task2.rs C:\Users\Admin\GitHub\FCKP_Rust_WS25_26\ex4\src\task3.rs
