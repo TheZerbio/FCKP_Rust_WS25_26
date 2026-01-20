@@ -5,6 +5,7 @@ fn main() {
     let main = MyRc::new(5);
     println!("Main Target references: {:?}", main.get_ref_count());
     let copy = main.clone();
+    assert_eq!(*copy,5);
     println!("Main Target references: {:?}", main.get_ref_count());
     let copycopy = copy.clone();
     println!("Main Target references: {:?}", main.get_ref_count());

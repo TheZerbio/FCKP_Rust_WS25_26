@@ -1,0 +1,18 @@
+# --- Rust Build Artifacts (Crucial) ---
+# This ignores the massive 'target' folders in every sub-project
+target/
+
+# --- IDE & Editor Settings ---
+# These are user-specific and shouldn't be shared
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# --- Operating System Files ---
+Thumbs.db
+.DS_Store
+
+
+# Ignore zip archives
+*.zip
