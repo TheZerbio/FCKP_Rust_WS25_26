@@ -10,13 +10,13 @@ pub fn task1(){
         *sum.lock().unwrap() += num;
     });
     let dur1 = start.elapsed();
-    println!("Old| Result:{} in {}ms", *sum.lock().unwrap(),dur1.as_millis());
+    println!("Old| Result:{} in {}ns", *sum.lock().unwrap(),dur1.as_nanos());
 
     let numbers = 0..10_000_000;
     let start = Instant::now();
     let sum = numbers.into_par_iter().sum::<u64>();
     let dur2 = start.elapsed();
-    println!("New| Result:{} in {}ms", sum, dur2.as_millis());
+    println!("New| Result:{} in {}ns", sum, dur2.as_nanos());
     let speedup = dur1.as_nanos()/dur2.as_nanos();
     println!("Speedup: {}", speedup)
 }

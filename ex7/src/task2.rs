@@ -63,7 +63,7 @@ fn render(width: u32, height: u32, max_iter: u32) -> Vec<u8> {
 
 fn render_rayon(width: u32, height: u32, max_iter: u32) -> Vec<u8> {
 
-    let raw_pixels = (0..(width * height)).into_par_iter().map(|i| {
+    (0..(width * height)).into_par_iter().map(|i| {
         let x = i % width;
         let y = i / width;
 
@@ -71,14 +71,8 @@ fn render_rayon(width: u32, height: u32, max_iter: u32) -> Vec<u8> {
         let cy = (y as f64 / height as f64) * 3.0 - 1.5;
 
         mandelbrot_pixel(cx, cy, max_iter)
-    }).collect::<Vec<_>>();
-
-    // Convert Vec<MandelPixel> to Vec<u8>
-    raw_pixels
-        .into_iter()
-        .flat_map(|p| p.to_bytes())
-        .collect()
-
+    }).flat_map(|p| p.to_bytes())
+    .collect()
 }
 
 fn mandelbrot_pixel(cx: f64, cy: f64, max_iter: u32) -> MandelPixel {

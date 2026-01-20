@@ -25,7 +25,7 @@ pub fn task3(full_output:bool) {
 
         tp_prod.install(move || {
             (0..10_000).into_par_iter().for_each(|i| {
-                if(full_output){
+                if full_output{
                     println!("Producer sent: {}", i); // Commented out to reduce I/O noise
                 }
 
@@ -36,7 +36,7 @@ pub fn task3(full_output:bool) {
     });
 
     // --- Consumers run on the consumer thread (blocking until done) ---
-    let consumer_Handle = std::thread::spawn(move || {
+    let consumer_handle = std::thread::spawn(move || {
         let tp_cons = ThreadPoolBuilder::new()
             .num_threads(poolsize / 2)
             .build()
@@ -46,7 +46,7 @@ pub fn task3(full_output:bool) {
             (0..10_000).into_par_iter().for_each(|_| {
                 // Note: The Mutex here makes the consuming effectively serial!
                 let item = rx.lock().unwrap().recv().unwrap();
-                if(full_output){
+                if full_output{
                     println!("Consumer received: {}", item);
                 }
             });
@@ -59,7 +59,7 @@ pub fn task3(full_output:bool) {
 
     // Wait for the threads to join (clean up).
     producer_handle.join().unwrap();
-    consumer_Handle.join().unwrap();
+    consumer_handle.join().unwrap();
 
     println!("Finished.");
 }
